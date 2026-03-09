@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "project": "my-project",
+  "description": "Example PRD with 3 stories demonstrating different story types",
+  "qualityGates": [
+    "npm run typecheck (must pass)",
+    "npm run build (must pass)"
+  ],
+  "stories": [
+    {
+      "id": "FE-001",
+      "title": "User Profile Page — Display Name + Avatar",
+      "status": "open",
+      "type": "mobile_ui",
+      "dependsOn": [],
+      "goal": "Users can view and edit their profile information",
+      "description": "Create a profile page at /profile showing the user's display name, email, and avatar. Include an edit mode with form validation. Use existing auth context for user data.",
+      "acceptanceCriteria": [
+        "Profile page renders at /profile route",
+        "Display name and email shown from auth context",
+        "Edit mode toggles with pencil icon",
+        "Form validates display name (2-50 chars)",
+        "npm run typecheck passes",
+        "npm run build passes"
+      ]
+    },
+    {
+      "id": "BE-001",
+      "title": "REST API — User Settings Endpoint",
+      "status": "open",
+      "type": "backend",
+      "dependsOn": [],
+      "goal": "Backend endpoint for reading and updating user settings",
+      "description": "Create GET/PUT /api/settings endpoint. Settings include: theme (light/dark), language (en/es/fr), notifications (boolean). Store in user_settings table. Validate input with zod schema.",
+      "acceptanceCriteria": [
+        "GET /api/settings returns current user settings",
+        "PUT /api/settings updates and returns new settings",
+        "Zod validation rejects invalid input with 400",
+        "Unauthenticated requests return 401",
+        "npm run typecheck passes",
+        "npm run build passes"
+      ]
+    },
+    {
+      "id": "FE-002",
+      "title": "Settings Page — Theme + Language Picker",
+      "status": "open",
+      "type": "mobile_ui",
+      "dependsOn": ["BE-001"],
+      "goal": "Users can change app theme and language from settings",
+      "description": "Settings page at /settings with theme toggle (light/dark) and language selector (en/es/fr). Persists via BE-001 API endpoint. Optimistic updates with rollback on error.",
+      "acceptanceCriteria": [
+        "Settings page renders at /settings route",
+        "Theme toggle switches between light and dark",
+        "Language selector offers en, es, fr options",
+        "Changes persist via API (survives refresh)",
+        "Optimistic update with rollback on API error",
+        "npm run typecheck passes",
+        "npm run build passes"
+      ]
+    }
+  ]
+}

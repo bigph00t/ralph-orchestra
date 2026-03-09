@@ -1,0 +1,9 @@
+# Runtime state (per-project, not committed)
+.ralph/
+.agents/orchestra/state/
+.agents/orchestra/metrics/
+.agents/orchestra/memory/
+__pycache__/
+*.pyc
+node_modules/
+.env
